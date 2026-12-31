@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+// ===================== ССЫЛКИ НА ФИЛЬМЫ =====================
+// Вставь ссылку между кавычками после link.
+// Подходят: прямая ссылка на mp4, YouTube, VK Видео, Rutube.
+// Если серий несколько, перечисли ссылки: link: ["первая", "вторая"]
+const FILMS = [
+  { title: "Ирония судьбы, или С лёгким паром!", year: 1975,
+    link: ["https://rutube.ru/video/e2628b79e5da7c04c3a955db1cc28dae/",
+      "https://rutube.ru/video/cb6649524eea64e0c5e4cbfab50ba317/"] },
+  { title: "Иван Васильевич меняет профессию", year: 1973,
+    link: "https://rutube.ru/video/495d066ddad79728924c601b6dadad9d/" },
+  { title: "Чародеи", year: 1982,
+    link: ["https://rutube.ru/video/1e2d720e77786778b9afeda88c6d187d/",
+      "https://rutube.ru/video/86cb082c5389dcebe58829bda54eba7a/"] },
+  { title: "Карнавальная ночь", year: 1956,
+    link: "https://rutube.ru/video/0e38cfae245ffe06adec3f0efcfe16b7/" },
+  { title: "Джентльмены удачи", year: 1971,
+    link: "https://rutube.ru/video/40de990340ecbad010090f91dc9d49ad/" },
+  { title: "Бриллиантовая рука", year: 1968,
+    link: "https://rutube.ru/video/7d0499b8e270c492ecf91060146edfa1/" },
+  { title: "Операция «Ы» и другие приключения Шурика", year: 1965,
+    link: "https://rutube.ru/video/e54d88c3a4645cf4109c0ce4e02d012f/" },
+  { title: "Девчата", year: 1961,
+    link: "https://rutube.ru/video/83ba9c15f970044ab5a68f8178dd9974/" },
+  { title: "Любовь и голуби", year: 1984,
+    link: "https://rutube.ru/video/2e9824d1ce41fae8a8d3ca040dcdb58a/" },
+  { title: "Вечера на хуторе близ Диканьки", year: 1961,
+    link: "https://rutube.ru/video/3203985926beb304a01b6781c77d78fe/" },
+  { title: "Морозко", year: 1964,
+    link: "https://rutube.ru/video/15c3b499bbd1dec49ab415f491893615/" },
+  { title: "Один дома", year: 1990,
+    link: "https://rutube.ru/video/03e4f8083b7ee29cc04aa077adb01c32/" },
+  { title: "Ёлки", year: 2010,
+    link: "https://rutube.ru/video/2e068fb29727b024b256c94103d5c03a/" },
+];
+
+// ======================= ПОЗДРАВЛЕНИЕ =======================
+// Текст страницы «Поздравление». Пустая строка начинает новый абзац.
+// После полуночи у зрителя «С наступающим» само сменится на «С Новым».
+const GREETING = {
+  title: "Дорогая семья!",
+  text: `
+С наступающим 2027 годом!
+
+Мы встречаем его в разных местах, поэтому я сделал этот сайт. Здесь можно вместе дождаться полуночи, включить фильм и вытянуть предсказание.
+
+Желаю всем здоровья, спокойного года и побольше поводов собраться за одним столом. Спасибо, что вы у меня есть.
+
+Обнимаю каждого.
+`,
+  sign: "Вадим",
+};
+// ============================================================
+</script>
+<script>if(location.protocol==="http:"&&!/^(localhost|127\.|\[)/.test(location.hostname))location.replace("https:"+location.href.slice(5))</script>
+<meta name="theme-color" content="#0d2b23">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>С Новым годом!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 5 17h5L3 28h26l-7-11h5z' fill='%232f8f62'/></svg>">
+<style>
+@font-face{font-family:Onest;src:url(onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:dark;--bg:#0d2b23;--soft:#1a3d33;--ink:#f7faf8;--mute:#cbddd5;--hot:#ff6a4d;--dark:#0b211b}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:1.0625rem/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;margin:0;padding:0;border:0;background:none;max-width:none;max-height:none}
+main{max-width:1120px;margin:auto;padding:0 20px 100px}
+h1,h2{letter-spacing:-.03em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:650}
+section{padding-top:56px}
+section>h1{margin-bottom:32px}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#lights{position:absolute;top:0;left:0;width:100%;height:56px;pointer-events:none}
+#lights g{animation:blink 1.5s infinite alternate ease-in-out}
+@keyframes blink{to{opacity:.5}}
+
+nav{display:flex;width:fit-content;max-width:100%;margin:auto;padding:4px;background:var(--soft);border-radius:99px}
+.top{padding-top:72px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 clamp(6px,2vw,20px);border-radius:99px;color:var(--mute);text-decoration:none;font-size:clamp(12px,3.5vw,16px);font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{background:var(--ink);color:var(--dark)}
+
+.locked .top,.locked main,body:not(.locked) #gate{display:none}
+.locked #loud{display:none}
+#loud{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;gap:10px;padding:0 clamp(12px,5vw,22px);white-space:nowrap;background:var(--ink);font-size:clamp(.85rem,4vw,1.0625rem);box-shadow:0 6px 28px #0009}
+#loud svg{width:22px;flex:none;fill:currentColor}
+#gate{max-width:440px;margin:auto;min-height:100vh;padding:80px 20px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+#gate p{margin:0;color:var(--mute)}#gate label{margin-top:8px;font-weight:600}
+#gate div{display:flex;gap:8px}
+#pass{flex:1;min-width:0;height:52px;padding:0 18px;border:1px solid #4d7568;border-radius:16px;background:var(--dark);color:var(--ink);font:inherit}
+#gate .quiet{border-radius:16px;min-height:52px}#gate .btn{justify-content:center;min-height:52px}
+#gate #nope{min-height:3.1em;color:#ffb3a3}
+
+header{padding:64px 0 48px;text-align:center}
+header p{color:var(--mute);margin:12px 0 0}
+.windows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0}
+.window{padding:32px 12px;text-align:center;border-radius:28px;transition:background 1s,color 1s}
+.window h2{font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
+.window p{margin:0;color:var(--mute)}
+.time{font-size:clamp(2rem,5.9vw,4.55rem);font-weight:600;letter-spacing:-.05em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.window.on{background:var(--hot);color:var(--dark)}
+.window.on p{color:var(--dark)}
+#sync{margin:20px 0 28px;text-align:center;color:var(--mute);font-size:.98rem}
+.mid{text-align:center}
+.mid .quiet{min-height:48px}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--hot);color:var(--dark);font-weight:600}
+.btn:hover{background:#ff8168}
+
+.cinema{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}
+#stage{position:relative;aspect-ratio:16/9;width:min(100%,(100vh - 24px)*16/9);margin-inline:auto;background:#000;border-radius:20px;overflow:hidden;outline-offset:3px}
+#stage video,#frame{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+#frame{color-scheme:light;background:#000}
+#stage:fullscreen{border-radius:0;width:100%;height:100%}
+#stage.idle{cursor:none}
+#info{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;pointer-events:none}
+#info p{margin:0;max-width:34em}
+#ctl{position:absolute;inset:auto 0 0;padding:36px 14px 8px;background:linear-gradient(#0000,#000c);transition:opacity .25s}
+.idle #ctl{opacity:0;pointer-events:none}
+#ctl .row{display:flex;align-items:center;gap:2px}
+#ctl button{display:grid;place-items:center;min-width:44px;height:44px;padding:0;background:none;color:#fff;border-radius:99px;font-weight:600;font-size:.9rem}
+#ctl button:hover{background:#fff3}
+#ctl svg{width:24px;fill:currentColor}
+#clock{margin:0 auto 0 8px;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ctl input{accent-color:var(--hot);cursor:pointer;margin:0}
+#seek{display:block;width:100%;height:24px}#vol{width:84px}
+.off{opacity:.45}
+#dont{margin:14px 0 0;color:var(--mute);font-size:.98rem;font-variant-numeric:tabular-nums;text-wrap:pretty}#dont b{color:var(--ink);font-weight:600;white-space:nowrap}
+.now{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.now h2{font-size:1.35rem;flex:1 1 240px}
+.quiet{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:.9rem;text-decoration:none}
+#parts{display:flex;gap:8px}#parts:empty{display:none}#parts [aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.films{border-top:1px solid var(--soft)}
+.poster{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:12px 4px;background:none;color:var(--ink);text-align:left;border-bottom:1px solid var(--soft);transition:color .2s}
+.poster b{font-size:1.1rem;font-weight:550;letter-spacing:-.01em;line-height:1.25}
+.poster span{color:var(--mute);font-size:.98rem;font-variant-numeric:tabular-nums}
+.poster[aria-current]{color:var(--hot)}
+@media(hover:hover){.poster:hover{color:var(--hot)}}
+@supports not (aspect-ratio:1){#stage{width:100%;padding-top:56.25%}}
+@media(min-width:901px){.cinema>div:first-child{position:sticky;top:16px}}
+@media(max-width:900px){.cinema{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:640px){#stage{border-radius:14px}#ctl{padding:24px 4px 2px}#vol{display:none}#ctl .row{gap:0}#ctl button{min-width:clamp(32px,10vw,44px);font-size:.8rem}#clock{font-size:clamp(.68rem,3.2vw,.85rem);margin-left:4px}}
+
+.until{margin:56px auto 0;max-width:36em;text-align:center;text-wrap:balance;color:var(--mute);font-size:.98rem}
+.note{margin:-20px 0 32px;color:var(--mute);font-size:.98rem}
+
+.letter{max-width:720px;margin:0 auto;padding:clamp(26px,6vw,64px);background:var(--ink);color:var(--dark);border-radius:28px;font-size:1.1rem}
+.letter h1{margin-bottom:24px}
+.letter p{margin:0 0 1em;white-space:pre-line}
+#gsign{margin:28px 0 0;font-size:1.3rem;font-weight:600}
+#greetings{max-width:720px;margin:48px auto 0}
+.greet{border-top:1px solid var(--soft);padding:20px 0}
+#greetings h2{margin-bottom:20px}.greet h3{margin:0 0 4px}.greet p{margin:0;white-space:pre-line;color:var(--mute)}
+
+#count{margin:18px 0 0;color:var(--mute);font-size:.98rem}
+.btn:disabled{background:var(--soft);color:var(--mute);cursor:default;font-variant-numeric:tabular-nums}
+#answer{font-size:clamp(1.5rem,4.2vw,2.4rem);font-weight:500;letter-spacing:-.02em;line-height:1.25;max-width:20em;min-height:3.75em;margin:0 auto 24px;display:grid;place-items:center;text-wrap:balance}
+
+/* Тёмный ореол в цвет фона прячет снежинки вокруг букв */
+header p,#gate p,.window p,#dont,#count,#sync,.until,.note,.poster span,.greet p{text-shadow:0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg),0 0 14px var(--bg)}
+.window.on p{text-shadow:none}
+[hidden]{display:none!important}
+@media(max-width:440px){.top{margin:0 -14px}nav{width:100%;justify-content:space-between}nav a{padding:0 clamp(5px,2.2vw,9px);letter-spacing:-.02em}}
+@media(max-width:640px){header{padding:44px 0 24px}section{padding-top:40px}.windows{grid-template-columns:minmax(0,1fr);gap:4px}.window{padding:10px 8px}.time{font-size:clamp(3rem,18vw,6rem)}}
+@media(min-width:1800px) and (min-height:900px){html{font-size:22px}main{max-width:1560px}.cinema{grid-template-columns:minmax(0,1fr) 440px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<script>
+// ========================== ВХОД ==========================
+// Здесь не сам пароль, а его отпечаток. Чтобы сменить пароль, открой консоль браузера на сайте (F12),
+// выполни passHash("новый пароль") и вставь результат сюда. Всех попросит войти заново.
+const PASS = "4b638d2689b332c0a0fcdfecf99be2d6c01accd624b278aaf8f54eeb339a6f9a";
+try { if (localStorage.getItem("ny:pass") === PASS) document.body.classList.remove("locked") } catch {}
+</script>
+<form id="gate"><h1>Вход только для своих</h1>
+<p>Пароль здесь для того, чтобы незнакомцы, не дай бог, не начали смотреть наши фильмы. Сейчас с этим в РФ строго.</p>
+<label for="pass">Пароль</label>
+<div><input id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button type="button" class="quiet" id="eye" aria-pressed="false">Показать</button></div>
+<button class="btn">Я свой, пустите</button>
+<p id="nope" role="alert"></p></form>
+<svg id="lights" viewBox="0 0 1200 56" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<div class="top"><nav aria-label="Разделы"><a href="#home">Отсчёт</a><a href="#films">Фильмы</a><a href="#greeting">Поздравление</a><a href="#fortune">Предсказания</a></nav></div>
+<div data-page="home">
+<header><h1 id="title"></h1><p id="subtitle"></p></header>
+<section class="windows" aria-label="Отсчёт до Нового года">
+<div class="window" id="biy"><h2>Бийск</h2><div class="time">--:--:--</div><p></p></div>
+<div class="window" id="msk"><h2>Москва</h2><div class="time">--:--:--</div><p></p></div>
+<div class="window" id="rig"><h2>Рига</h2><div class="time">--:--:--</div><p></p></div>
+</section>
+<p id="sync" role="status">Сверяю время с сервером</p>
+<p class="mid acts"><button class="btn" id="salute">Запустить салют</button> <button class="quiet" id="snd" aria-pressed="false">Включить звук салюта</button></p>
+<p class="until">Сайт работает до 3 января. Потом придётся ждать следующего Нового года.</p>
+</div>
+<section data-page="films" hidden><h1>Что посмотреть</h1><p class="note">По идее, фильмы должны открываться прямо здесь. <b>Даже на парковке.</b><br>Плеер берёт видео с Rutube, поэтому там может быть реклама. Если она есть, просто пропустите её.</p><div class="cinema"><div>
+<div id="stage" tabindex="-1" role="group" aria-label="Плеер">
+<video playsinline preload="metadata" hidden></video>
+<iframe id="frame" title="Видео" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+<div id="info"><p id="msg" role="status">Выберите фильм из списка</p></div>
+<div id="ctl" hidden>
+<input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Перемотка">
+<div class="row">
+<button id="play" aria-label="Смотреть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+<button id="back" aria-label="Назад на 10 секунд">−10</button>
+<button id="fwd" aria-label="Вперёд на 10 секунд">+10</button>
+<span id="clock">0:00 / 0:00</span>
+<button id="mute" aria-label="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8z"/></svg></button>
+<input type="range" id="vol" min="0" max="1" step=".05" value="1" aria-label="Громкость">
+<button id="full" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+</div></div>
+</div>
+<p id="dont"></p>
+<div class="now" hidden><h2 id="ptitle"></h2><span id="parts"></span><a class="quiet" id="ext" target="_blank" rel="noopener" hidden>Открыть отдельно</a></div>
+</div><div class="films"></div></div></section>
+<section data-page="greeting" hidden><article class="letter"><h1 id="gtitle"></h1><div id="gtext"></div><p id="gsign"></p></article>
+<div id="greetings" hidden><h2>Лично каждому</h2><div></div></div></section>
+<section data-page="fortune" class="mid" hidden><h1>Предсказание на 2027</h1><p id="answer" aria-live="polite">Загадайте вопрос и нажмите кнопку.</p><button class="btn" id="tell">Узнать предсказание</button><p id="count"></p></section>
+</main>
+<button class="btn" id="loud" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8z"/></svg>Нажмите, чтобы на сайте был звук</button>
+<script src="config.js"></script>
+<script>
+const S=window.SITE||{title:'С Новым годом, семья!',subtitle:'Мы в разных местах, но встречаем вместе'},$=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+$('#title').textContent=S.title;$('#subtitle').textContent=S.subtitle;
+async function passHash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ng2027:'+t.trim().toLowerCase()));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let tries=0;const nopes=['Не подошло. Либо опечатка, либо вы всё-таки незнакомец.','Опять мимо. Холодильник тоже не с первого раза открывается, попробуйте ещё.','Подозрительно. Свои обычно звонят Вадиму и спрашивают пароль.'];
+$('#eye').onclick=()=>{const p=$('#pass'),on=p.type==='password';p.type=on?'text':'password';$('#eye').textContent=on?'Скрыть':'Показать';$('#eye').setAttribute('aria-pressed',on);p.focus()};
+$('#gate').onsubmit=async e=>{e.preventDefault();let h;try{h=await passHash($('#pass').value)}catch{$('#nope').textContent='Этот браузер слишком старый для входа. Обновите его или откройте сайт в другом.';return}if(h===PASS){try{localStorage.setItem('ny:pass',PASS)}catch{}$('#pass').value='';document.body.classList.remove('locked');route()}else{$('#nope').textContent=nopes[tries++%nopes.length];$('#pass').select()}};
+let g='<path d="';for(let i=0;i<6;i++)g+=`M${i*200} 0q100 52 200 0`;g+='" fill="none" stroke="#5f9a86" stroke-width="1.5"/>';
+['#ff5a3c','#ffd23f','#4fd1ff','#ff6fae','#6dff9e'].forEach((c,k)=>{g+=`<g fill="${c}" style="animation-delay:-${k*.6}s">`;
+for(let i=k;i<48;i+=5){const t=(i%8+.5)/8,x=(i/8|0)*200+t*200,y=104*t*(1-t)+7;
+g+=`<circle cx="${x}" cy="${y}" r="15" opacity=".13"/><circle cx="${x}" cy="${y}" r="10" opacity=".28"/><circle cx="${x}" cy="${y}" r="5.5"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.8" fill="#fff" opacity=".85"/>`}g+='</g>'});
+$('#lights').innerHTML=g;
+// Полночь задана в UTC, поэтому часовой пояс зрителя не важен
+const q=new URLSearchParams(location.search).has('test'),t0=Date.now();
+// Бийск UTC+7, Москва UTC+3, Рига UTC+2
+const cities=[['#biy',17,'Бийске'],['#msk',21,'Москве'],['#rig',22,'Риге']].map(([s,h,name],i)=>({e:$(s),name,at:q?t0+5000+i*8000:Date.UTC(2026,11,31,h),done:false}));
+const p2=n=>String(n).padStart(2,'0');
+// ---------- Точное время ----------
+// Заголовок Date в ответах сервера меняется раз в секунду. Каждый ответ даёт границы,
+// между которыми лежит разница с сервером. Запросы подгадываются к смене секунды, и границы сходятся.
+// Между сверками время идёт по performance.now(), поэтому сбитые часы устройства не мешают.
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const gap=()=>Date.now()-performance.now(),mod=x=>((x%1000)+1000)%1000,wait=ms=>new Promise(r=>setTimeout(r,ms));
+let offset=gap(),lastGap=offset,timer,syncing=false,known=null,retry;
+const now=()=>performance.now()+offset;
+async function sync(){
+  if(syncing)return;syncing=true;clearTimeout(retry);
+  let lo=-Infinity,hi=Infinity,rtt=Infinity,bad=0,ok=0;const g0=gap();
+  for(let i=0;i<18&&bad<4;i++){
+    if(ok)await wait(mod(-(performance.now()+rtt/2+(lo+hi)/2)));
+    const ctl=new AbortController(),kill=setTimeout(()=>ctl.abort(),4000);
+    try{
+      const a=performance.now(),r=await fetch('config.js?t='+Date.now()+i,{cache:'no-store',signal:ctl.signal}),b=performance.now(),d=Date.parse(r.headers.get('date'));
+      if(!r.ok||!d)throw 0;
+      const l=Math.max(lo,d-b),h=Math.min(hi,d+1000-a);
+      if(l>h){bad++;continue}
+      lo=l;hi=h;rtt=Math.min(rtt,b-a);ok++;
+      if(hi-lo<rtt*1.1+3&&ok>6)break;
+    }catch{bad++;await wait(300)}finally{clearTimeout(kill)}
+  }
+  const t=performance.now(),slept=Math.abs(gap()-g0)>250;
+  if(ok>4&&bad<4&&hi-lo<900&&!slept){
+    // Прошлая сверка тоже полезна: с поправкой на уход часов она сужает границы
+    if(known){const k=(t-known.t)*5e-5+1,l=Math.max(lo,known.lo-k),h=Math.min(hi,known.hi+k);if(l<=h){lo=l;hi=h}}
+    known={lo,hi,t};const n=(lo+hi)/2;if(q)for(const c of cities)c.at+=n-offset;
+    offset=n;lastGap=gap();
+    $('#sync').textContent='Время сверено с сервером, погрешность до '+Math.max(.01,(hi-lo)/2000).toFixed(2).replace('.',',')+' с';
+  }else{if(!known)$('#sync').textContent='Отсчёт идёт по часам этого устройства';retry=setTimeout(sync,slept?0:15000)}
+  syncing=false;tick();
+}
+// После сна устройства performance.now() может отстать. Замечаем скачок и сверяемся заново
+function awake(){const g=gap(),jump=g-lastGap;lastGap=g;if(Math.abs(jump)<250)return;
+offset+=jump;known=null;$('#sync').textContent='Сверяю время с сервером';sync()}
+// За 10 минут до полуночи и во время салюта просим телефон не гасить экран
+let lock=null,asking=false;
+function stayOn(t){const need=!document.hidden&&cities.some(c=>c.at-t<6e5&&c.at-t>-2e5);
+if(need&&!lock&&!asking&&navigator.wakeLock){asking=true;navigator.wakeLock.request('screen').then(l=>{lock=l;l.onrelease=()=>{lock=null}}).catch(()=>{}).finally(()=>{setTimeout(()=>{asking=false},5000)})}
+else if(!need&&lock){lock.release();lock=null}}
+function tick(){clearTimeout(timer);awake();const t=now();
+// Контрольная сверка за полторы минуты до каждой полуночи
+for(const c of cities)if(!c.pre&&c.at-t<9e4&&c.at-t>2e4){c.pre=true;sync()}
+for(const c of cities){const d=Math.ceil((c.at-t)/1000),T=c.e.querySelector('.time'),P=c.e.querySelector('p');
+if(d>0){c.done=false;c.e.classList.remove('on');T.textContent=[d/3600|0,(d/60|0)%60,d%60].map(p2).join(':');P.textContent='до Нового года'}
+else if(!c.done){c.done=true;c.e.classList.add('on');T.textContent='2027';P.textContent='Уже наступил!'}}
+const and=a=>a.length>1?a.slice(0,-1).join(', ')+' и '+a[a.length-1]:a[0]||'',soon=cities.filter(c=>c.at>t),came=cities.filter(c=>c.at<=t).map(c=>c.name),
+list=and(soon.map(c=>{const n=Math.ceil((c.at-t)/1000);return'<b>'+[n/3600|0,(n/60|0)%60,n%60].map(p2).join(':')+'</b>, если вы в '+c.name})).replace(' и <b>',', и <b>');
+$('#dont').innerHTML=!came.length?`Только не просмотрите Новый год! До него осталось ${list}.`:soon.length?`В ${and(came)} уже 2027! Остальные, не просмотрите свой Новый год: осталось ${list}.`:`Новый год уже наступил и в ${came.join(', и в ')}. Можно спокойно смотреть дальше.`;
+letter();stayOn(t);
+const left=(((cities[0].at-t)%1000)+1000)%1000;timer=setTimeout(tick,(left||1000)+1)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();sync()}});
+setInterval(()=>{if(cities.some(c=>c.at>now()))sync()},3e5);
+$('#gtitle').textContent=GREETING.title;$('#gsign').textContent=GREETING.sign;
+let wrote;
+function letter(){const ny=new Date(now()).getFullYear()>=2027;if(ny===wrote)return;wrote=ny;const x=ny?GREETING.text.replace(/С наступающим/g,'С Новым'):GREETING.text;
+$('#gtext').replaceChildren(...x.trim().split(/\n\s*\n/).map(p=>el('p','',p.trim())))}
+// Страницы переключаются по адресу: #films, #greeting, #fortune
+function route(){const pages=[...document.querySelectorAll('[data-page]')],h=location.hash.slice(1),p=pages.some(x=>x.dataset.page===h)?h:'home';
+for(const x of pages)x.hidden=x.dataset.page!==p;
+for(const a of document.querySelectorAll('nav a'))a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+leave(p);if(p==='fortune')fortune();scrollTo(0,0)}
+addEventListener('hashchange',route);
+if(S.greetings?.length){$('#greetings').hidden=false;for(const x of S.greetings){const d=el('div','greet');d.append(el('h3','',x.to),el('p','',x.text));$('#greetings div').append(d)}}
+// ---------- Плеер ----------
+let F=$('#frame');const V=$('video'),G=$('#stage'),M=$('#msg'),I=$('#info'),ctl=$('#ctl'),ext=$('#ext');
+const icons={play:'M7 4v16l13-8z',pause:'M6 4h4v16H6zM14 4h4v16h-4z'};
+let place='',idle,scrub=false,saved=0;
+const store={get:k=>{try{return+localStorage.getItem('ny:'+k)||0}catch{return 0}},set:(k,v)=>{try{localStorage.setItem('ny:'+k,v)}catch{}}};
+const hms=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s/60|0)%60;return(h?h+':'+p2(m):m)+':'+p2(s%60)};
+// Превращает обычную ссылку на видео в адрес встроенного плеера
+function embed(u){let m;
+if(m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{11})/))return'https://www.youtube-nocookie.com/embed/'+m[1];
+if(m=u.match(/rutube\.ru\/(?:video|play\/embed)\/(?:private\/)?(\w+)/)){const p=u.match(/[?&]p=([\w-]+)/);return'https://rutube.ru/play/embed/'+m[1]+(p?'?p='+p[1]:'')}
+if(/(?:vk\.com|vkvideo\.ru)\/video_ext\.php/.test(u))return u;
+if(m=u.match(/(?:vk\.com|vk\.ru|vkvideo\.ru)\/.*?video(-?\d+)_(\d+)/))return`https://vk.com/video_ext.php?oid=${m[1]}&id=${m[2]}&hd=2`}
+// Новый iframe на каждый фильм, иначе кнопка «Назад» в браузере листала бы просмотренные видео
+function frame(u){const n=F.cloneNode();n.removeAttribute('src');n.hidden=!u;if(u)n.src=u;F.replaceWith(n);F=n}
+function say(t){I.hidden=!t;M.textContent=t||''}
+function reset(){keep();place='';V.pause();V.removeAttribute('src');V.load();V.hidden=ctl.hidden=true;frame()}
+function keep(){if(place&&V.duration)store.set(place,V.currentTime>V.duration-60?0:V.currentTime|0)}
+function play(src,key){V.hidden=ctl.hidden=false;place=key;say('Загрузка');V.src=src;V.play().catch(()=>{});G.focus({preventScroll:true})}
+let away='';
+function open(f,b,n=0){away='';reset();const all=[].concat(f.link||'').map(x=>x.trim()).filter(Boolean),u=all[n]||'',e=embed(u);
+$('#parts').replaceChildren(...(all.length>1?all.map((_,i)=>{const p=el('button','quiet',i+1+' серия');p.setAttribute('aria-pressed',i===n);p.onclick=()=>open(f,b,i);return p}):[]));
+for(const x of document.querySelectorAll('.poster'))x.removeAttribute('aria-current');b.setAttribute('aria-current','true');
+$('.now').hidden=false;$('#ptitle').textContent=f.title;ext.hidden=!/^https?:/i.test(u);if(!ext.hidden)ext.href=u;
+if(e){say('');frame(e)}else if(u)play(u,f.title+(n||''));else say('Ссылки на этот фильм пока нет');
+if(G.getBoundingClientRect().top<0||innerWidth<=900)G.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}
+FILMS.forEach(f=>{const b=el('button','poster');b.append(el('b','',f.title),el('span','',f.year));b.onclick=()=>open(f,b);$('.films').append(b)});
+const toggle=()=>V.paused?V.play().catch(()=>{}):V.pause(),jump=s=>{if(V.duration)V.currentTime=Math.min(V.duration,Math.max(0,V.currentTime+s))};
+const big=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(G.requestFullscreen)G.requestFullscreen().catch(()=>{});else V.webkitEnterFullscreen?.()};
+function wake(){G.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!V.paused&&!ctl.hidden&&!ctl.querySelector(':focus-visible'))G.classList.add('idle')},2800)}
+function face(){const on=!V.paused;$('#play path').setAttribute('d',on?icons.pause:icons.play);$('#play').setAttribute('aria-label',on?'Пауза':'Смотреть');wake()}
+function sound(){const off=V.muted||!V.volume;$('#mute').classList.toggle('off',off);$('#mute').setAttribute('aria-label',off?'Включить звук':'Выключить звук');$('#vol').value=V.muted?0:V.volume}
+function time(){const d=V.duration||0,t=scrub?$('#seek').value/1000*d:V.currentTime;$('#clock').textContent=hms(t)+' / '+hms(d);$('#seek').setAttribute('aria-valuetext',hms(t));if(!scrub)$('#seek').value=d?t/d*1000:0}
+V.onplay=V.onpause=()=>{face();keep()};V.onvolumechange=sound;V.ontimeupdate=()=>{time();if(Math.abs(V.currentTime-saved)>5){saved=V.currentTime;keep()}};
+V.onloadedmetadata=()=>{const t=store.get(place);if(t>30&&t<V.duration-60)V.currentTime=t;time()};
+V.onwaiting=()=>say('Загрузка');V.onplaying=V.oncanplay=V.onseeked=()=>say('');
+V.onerror=()=>{if(!V.getAttribute('src'))return;V.hidden=ctl.hidden=true;place='';say('Видео не открылось здесь. Попробуйте «Открыть отдельно» под экраном.')};
+$('#play').onclick=toggle;$('#back').onclick=()=>jump(-10);$('#fwd').onclick=()=>jump(10);$('#full').onclick=big;
+$('#mute').onclick=()=>{if(!V.volume){V.volume=1;V.muted=false}else V.muted=!V.muted};
+$('#vol').oninput=e=>{V.volume=+e.target.value;V.muted=false};
+$('#seek').oninput=()=>{scrub=true;time();wake()};$('#seek').onchange=e=>{scrub=false;if(V.duration)V.currentTime=e.target.value/1000*V.duration};
+let touch=false;V.onpointerup=e=>{touch=e.pointerType==='touch'};
+V.onclick=()=>{if(touch&&G.classList.contains('idle'))wake();else if(touch)G.classList.add('idle');else toggle()};V.ondblclick=()=>{if(!touch)big()};
+G.onpointermove=e=>{if(e.pointerType!=='touch')wake()};ctl.onclick=wake;G.addEventListener('focusin',wake);
+G.onkeydown=e=>{if(ctl.hidden||e.ctrlKey||e.metaKey||e.altKey)return;const c=e.code,r=e.target.type==='range',b=e.target.tagName==='BUTTON';
+const act=c==='Space'&&!b||c==='KeyK'?toggle:c==='ArrowLeft'&&!r?()=>jump(-10):c==='ArrowRight'&&!r?()=>jump(10):c==='KeyF'?big:c==='KeyM'?()=>$('#mute').click():null;if(act){e.preventDefault();act();wake()}};
+addEventListener('pagehide',keep);
+// Страница, где чужие плееры запрещены (например, просмотр в Claude), скажет об этом вместо пустого экрана
+document.addEventListener('securitypolicyviolation',e=>{if(/^(frame|child|default)-src/.test(e.effectiveDirective||e.violatedDirective)&&!F.hidden){frame();say('Здесь чужие плееры отключены. Нажмите «Открыть отдельно» под экраном.')}});
+// При уходе с вкладки «Фильмы» видео встаёт на паузу
+function leave(p){if(p==='films'){if(away){frame(away);away=''}}else{V.pause();if(!F.hidden){away=F.src;frame()}}}
+// ---------- Предсказания ----------
+// Одно в PAUSE_MIN минут и без повторов. Добавляй строки в список, старые ответы при этом не собьются.
+const PAUSE_MIN=1;
+const PREDICTIONS=[
+  "Найдётся то, что давно потерялось. Скорее всего, носок.",
+  "Тебя ждёт поездка, которую никто не планировал.",
+  "Салата хватит до третьего января.",
+  "Кто-то из семьи скоро позвонит просто так.",
+  "Одно старое дело наконец будет закрыто.",
+  "Следующий мандарин будет самым сладким.",
+  "В этом году получится выспаться. Не сразу, но получится.",
+  "Хорошая новость придёт в обычный вторник.",
+  "Кто-то сегодня съест последний бутерброд с икрой. Поторопись.",
+  "В 2027 тебе трижды уступят место, и один раз это будет кот.",
+  "Новая привычка продержится дольше, чем до 7 января.",
+  "Тебя ждёт разговор, после которого станет легче.",
+  "Зарядка найдётся раньше, чем сядет телефон.",
+  "Летом будет вечер, который захочется запомнить целиком.",
+  "Кто-то тайно гордится тобой и скоро об этом проболтается.",
+  "Пароль вспомнится с первого раза. Один раз за год, но вспомнится.",
+  "Весной появится новое любимое место.",
+  "Тебе подарят что-то полезное. Да, возможно, носки.",
+  "Очередь, в которой ты стоишь, пойдёт быстрее соседней.",
+  "В 2027 ты научишься готовить одно блюдо так, что будут просить добавку.",
+  "Старый друг напишет первым.",
+  "Самая важная встреча года случится без всякой подготовки.",
+  "Оливье в этом году удался. Это не предсказание, это факт.",
+  "Дождь пойдёт ровно тогда, когда зонт будет с собой.",
+  "Одна твоя шутка войдёт в семейную историю.",
+  "Ты найдёшь деньги в зимней куртке.",
+  "Год начнётся медленно, и это к лучшему.",
+  "Кто-то наконец вернёт тебе книгу.",
+  "Тебе понравится то, что раньше казалось скучным.",
+  "Интернет подведёт один раз, и вечер от этого станет лучше.",
+  "Впереди фотография, на которой ты себе понравишься.",
+  "Сосед перестанет сверлить. Ненадолго, но перестанет.",
+  "Ты дашь совет, который кому-то сильно поможет.",
+  "В марте захочется всё поменять. Начни с занавесок.",
+  "Тебя ждёт завтрак, ради которого стоит проснуться.",
+  "Один смелый вопрос принесёт хороший ответ.",
+  "Кто-то за этим столом уже придумал, куда вы поедете летом.",
+  "Будильник однажды не прозвенит, и это окажется выходной.",
+  "Ты перестанешь откладывать один звонок.",
+  "Впереди песня, которая застрянет в голове на две недели.",
+  "Этой зимой у тебя будет идеальная прогулка по снегу.",
+  "Пластиковый контейнер вернётся к хозяину. Чудеса бывают.",
+  "Тебя похвалят за то, что ты считаешь мелочью.",
+  "Год подарит тебе одного нового хорошего человека.",
+  "Ты скажешь «нет» и не пожалеешь.",
+  "Ты скажешь «да» и тоже не пожалеешь.",
+  "Чайник закипит вовремя.",
+  "Самый удачный план года появится за чашкой чая.",
+  "Кактус выживет. Возможно, даже зацветёт.",
+  "В 2027 станет на одну тревогу меньше.",
+  "Тебе приснится море, а потом ты его увидишь.",
+  "Семейный рецепт перейдёт к тебе. Береги его.",
+  "Одна случайная ошибка выведет туда, куда надо.",
+  "Кто-то скучает по тебе прямо сейчас.",
+  "Лифт приедет сразу. Целых семь раз подряд.",
+  "Ты дочитаешь книгу, которая давно ждёт на полке.",
+  "Мечта из списка «когда-нибудь» переедет в список «скоро».",
+  "В холодильнике к утру останется больше, чем кажется.",
+  "Тебя ждёт очень смешное голосовое сообщение.",
+  "В этом году ты удивишь себя сильнее, чем других.",
+  "Новый телефон не понадобится, старый ещё поживёт.",
+  "Ты попадёшь на все зелёные светофоры в самый нужный день.",
+  "Осенью будет повод собраться всем вместе.",
+  "Кто-то научит тебя чему-то новому. Возможно, это будет ребёнок.",
+  "Одна вещь сломается, и ты починишь её без посторонней помощи.",
+  "Впереди выходные без единого плана. Лучшие в году.",
+  "Тебе скоро скажут спасибо за то, о чём ты уже не помнишь.",
+  "Вторая половина года будет легче первой.",
+  "Ты найдёшь идеальную подушку.",
+  "Один спор закончится смехом.",
+  "Комары в этом году выберут кого-то другого.",
+  "Тебя ждёт неожиданный пирог.",
+  "Кто-то из родных готовит сюрприз и плохо это скрывает.",
+  "Ты перестанешь сравнивать себя с другими хотя бы на месяц. Понравится.",
+  "Погода на твой день рождения не подведёт.",
+  "В 2027 у тебя появится новая любимая кружка.",
+  "Одна старая фотография вызовет долгий разговор.",
+  "Посылка придёт раньше срока.",
+  "Ты вспомнишь имя того самого актёра. Ночью, но вспомнишь.",
+  "Тебя ждёт день, когда всё получится с первой попытки.",
+  "Ёлка простоит до марта. Никто не осудит.",
+  "Ты увидишь падающую звезду и успеешь загадать желание.",
+  "Кто-то наконец попробует твоё блюдо и попросит рецепт.",
+  "Год будет громким, но дома будет спокойно.",
+  "Маленькая покупка обрадует больше, чем большая.",
+  "Собака, которую ты встретишь, будет очень рада знакомству.",
+  "Ты разберёшь тот самый шкаф. Там ждёт сюрприз.",
+  "Нужные слова найдутся в нужный момент.",
+  "Впереди поездка на поезде с хорошим видом из окна.",
+  "Кто-то помирится, и ты этому поможешь.",
+  "Весна придёт раньше, чем ты закончишь её ждать.",
+  "Твоя интуиция окажется права. Запиши дату.",
+  "Тебе предложат то, о чём ты пока только думаешь.",
+  "Один обычный четверг станет праздником.",
+  "Ты сделаешь что-то впервые, и это будет весело.",
+  "В 2027 пригодится навык, который казался бесполезным.",
+  "Самое вкусное за этим столом ещё не попробовано.",
+  "Кто-то сохранил твоё старое письмо или открытку.",
+  "Ты услышишь хорошую историю о своих родных, которую раньше не рассказывали.",
+  "Лишние вещи уйдут, нужные останутся.",
+  "Тебя ждёт долгий летний вечер на улице.",
+  "Твой смех сегодня услышат в соседней комнате.",
+  "Одно «потом» превратится в «готово».",
+  "Год принесёт хороший повод купить новую обувь.",
+  "Ты научишься отдыхать без чувства вины.",
+  "Кто-то сделает тебе чай, даже не спрашивая.",
+  "Тебя ждёт кино, после которого долго не захочется вставать.",
+  "Ключи окажутся там, где уже дважды искали.",
+  "Снег выпадет именно тогда, когда его захочется.",
+  "В этом году тебя ждёт меньше суеты и больше супа.",
+  "Скоро найдётся ответ на вопрос, который ты никому не задаёшь.",
+  "Одна твоя идея понравится всем сразу. Редкий случай.",
+  "Впереди встреча в аэропорту или на вокзале. Обнимать будут крепко.",
+  "Ты полюбишь понедельники. Шутка. Но один будет неплохим.",
+  "Самый тёплый момент года случится на кухне.",
+  "Кто-то попросит тебя спеть. Соглашайся.",
+  "В 2027 всё важное успеется, а неважное подождёт.",
+  "Через год ты вспомнишь этот вечер и улыбнёшься.",
+  "Семья соберётся за одним столом раньше, чем вы думаете.",
+  "Это предсказание хорошее. Просто поверь.",
+];
+// В localStorage лежат уже выпавшие (used), последнее (last) и время следующего (next)
+const KEY='ny:fortune',code=t=>{let h=7;for(const c of t)h=(h*31+c.codePointAt(0))|0;return h.toString(36)};
+let mem={used:[],last:'',next:0};
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.used))mem=d}catch{}return mem}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch{}}
+const unseen=()=>PREDICTIONS.filter(t=>!mem.used.includes(code(t)));
+function fortune(){load();const left=unseen().length,ms=Math.min(mem.next-now(),PAUSE_MIN*6e4),b=$('#tell'),closed=!left||ms>0;
+if(mem.last&&$('#answer').textContent!==mem.last)$('#answer').textContent=mem.last;
+b.disabled=closed;b.textContent=!left?'Предсказания закончились':ms>0?'Следующее через '+hms(Math.ceil(ms/1000)):'Узнать предсказание';
+$('#count').textContent=!left?'Вам выпали все до одного. Остальное покажет сам год.':mem.last?'Открыто '+(PREDICTIONS.length-left)+' из '+PREDICTIONS.length:'Одно предсказание раз в '+(PAUSE_MIN===1?'минуту.':PAUSE_MIN+' мин.')+' Повторов не будет.'}
+$('#tell').onclick=()=>{load();const a=unseen();if(!a.length||mem.next>now())return fortune();
+const t=a[Math.random()*a.length|0];mem.used.push(code(t));mem.last=t;mem.next=Math.round(now()+PAUSE_MIN*6e4);save();fortune()};
+setInterval(()=>{if(!document.hidden&&location.hash==='#fortune')fortune()},500);
+addEventListener('storage',e=>{if(e.key===KEY)fortune()});
+const C=$('#sky'),X=C.getContext('2d');let W,H,until=0,next=0,prev=0,rockets=[],bursts=[],raised='',wasNY=false;
+const size=()=>{W=innerWidth;H=innerHeight;const r=Math.min(devicePixelRatio||1,W<900?2:1.5);C.width=W*r;C.height=H*r;X.setTransform(r,0,0,r,0,0)};addEventListener('resize',size);size();
+const flakes=Array.from({length:calm?0:Math.min(110,W/9|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,v:20+Math.random()*40,p:Math.random()*6}));
+// ---------- Звук салюта ----------
+// В salute.mp3 подряд записаны свист (w), взрывы (b) и треск (c): [начало, длина] в секундах
+const SPR={"w":[[0.15,1.98],[2.25,2.03],[4.4,1.68],[6.2,1.63]],"b":[[7.95,3.43],[11.5,3.33],[14.95,3.03],[18.1,2.63],[20.85,3.13],[24.1,2.83]],"c":[[27.05,2.73],[29.9,2.28],[32.3,1.93]]};
+let hello=false,ac,buf,bus,voices=0,loud=true,last3={};
+try{loud=localStorage.getItem('ny:sound')!=='off'}catch{}
+const live=()=>loud&&buf&&ac.state==='running';
+function label(){const on=loud&&ac?.state==='running';$('#snd').textContent=on?'Звук включён':'Включить звук салюта';$('#snd').setAttribute('aria-pressed',on);$('#loud').hidden=on||!loud||!(window.AudioContext||window.webkitAudioContext)}
+// Браузеры разрешают звук только после касания, клика или клавиши
+// Короткий треск в ответ на кнопку: сразу слышно, что звук есть
+function greet(){if(hello&&live()){hello=false;sfx('c',.5,.2,.6)}}
+async function unlock(){if(!loud)return;
+if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();bus=ac.createGain();const k=ac.createDynamicsCompressor();k.threshold.value=-16;k.ratio.value=6;k.attack.value=.003;k.release.value=.25;bus.connect(k);k.connect(ac.destination);ac.onstatechange=label;
+fetch('salute.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{buf=b;greet()}).catch(()=>{ac.close();ac=null;label()})}
+if(ac.state!=='running')await ac.resume().catch(()=>{});label();greet()}
+for(const t of['pointerup','click','keydown'])addEventListener(t,e=>{if(!e.target.closest?.('#snd,#loud'))unlock()},true);
+$('#snd').onclick=()=>{const on=loud&&ac?.state==='running';loud=!on;try{localStorage.setItem('ny:sound',loud?'on':'off')}catch{}if(loud){hello=true;unlock()}else ac?.suspend();label()};
+$('#loud').onclick=()=>{hello=true;unlock()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&loud)ac.resume().catch(()=>{})});
+// x от 0 до 1 задаёт сторону, far от 0 до 1 удалённость: далёкие взрывы тише, глуше и приходят позже вспышки
+function sfx(kind,x,far,gain,delay=0){if(!live()||voices>={w:7,c:10,b:15}[kind])return;
+const L=SPR[kind];let n;do n=Math.random()*L.length|0;while(n===last3[kind]);last3[kind]=n;
+const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain(),r=.86+Math.random()*.3;
+s.buffer=buf;s.playbackRate.value=r;q.type='lowpass';q.frequency.value=14000*Math.pow(.16,far);
+const film=!V.hidden&&!V.paused||!F.hidden&&F.getAttribute('src');v.gain.value=gain*(1-.55*far)*(film?.3:1);
+s.connect(q);q.connect(v);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=(x*2-1)*.75;v.connect(p);p.connect(bus)}else v.connect(bus);
+voices++;s.onended=()=>voices--;s.start(ac.currentTime+delay+far*.35,L[n][0],L[n][1])}
+// Сколько секунд длится салют после полуночи в каждом городе
+const NY_SECONDS=180;
+const midnight=()=>cities.some(c=>{const t=now()-c.at;return t>=0&&t<NY_SECONDS*1000});
+function show(s){until=Math.max(until,performance.now()+s*1000)}
+$('#salute').onclick=()=>show(10);
+function launch(){const y=H*(.08+Math.random()*.5),x=.06+Math.random()*.88,far=Math.random();if(Math.random()<.5)sfx('w',x,far,.3);rockets.push({x:W*x,far,y:H,to:y,v:(H-y)/(.55+Math.random()*.35),h:[8,42,160,200,285,330][Math.random()*6|0]})}
+function boom(r,big){const n=W<700?46:80,ring=Math.random()<.3,k=Math.min(1.25,.65+W/2400)*(big?1.25:1),p=[];
+for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.1,v=(ring?230:70+Math.random()*220)*k;p.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v})}
+sfx('b',r.x/W,r.far,big?1:.7);if(!ring&&Math.random()<.45)sfx('c',r.x/W,r.far,.4,.3);
+bursts.push({p,l:1.9,h:r.h,w:big?3:2.2})}
+// В полночь холст поднимается над всей страницей, включая фильм на весь экран
+function raise(on){const key=on?'on'+!!document.fullscreenElement:'';if(key===raised)return;raised=key;
+C.style.zIndex=on?5:'';if(!C.showPopover)return;
+try{if(C.matches(':popover-open'))C.hidePopover();if(on){C.popover='manual';C.showPopover()}else C.removeAttribute('popover')}catch{C.removeAttribute('popover')}}
+function draw(t){const d=Math.min(.05,(t-prev)/1000),ny=midnight();prev=t;X.clearRect(0,0,W,H);
+raise(ny||(raised&&bursts.length>0));
+if(ny&&!wasNY)for(let i=0;i<(calm?1:6);i++)launch();wasNY=ny;
+if(!document.fullscreenElement){X.fillStyle='#ffffff8c';for(const f of flakes){f.y+=f.v*d;f.x+=Math.sin(t/1400+f.p)*12*d;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}X.beginPath();X.arc(f.x,f.y,f.r,0,7);X.fill()}}
+if((ny||t<until)&&t>next&&bursts.length<14){launch();if(ny&&!calm&&Math.random()<.35)launch();next=t+(calm?1800:ny?170+Math.random()*260:350+Math.random()*450)}
+X.lineCap='round';X.lineWidth=3;
+rockets=rockets.filter(r=>{r.y-=r.v*d;X.strokeStyle=`hsl(${r.h},100%,82%)`;X.beginPath();X.moveTo(r.x,r.y);X.lineTo(r.x,r.y+22);X.stroke();if(r.y<=r.to){boom(r,ny&&Math.random()<.4);return false}return true});
+const drag=Math.exp(-1.3*d);
+bursts=bursts.filter(b=>{b.l-=d;if(b.l<=0)return false;X.lineWidth=b.w;X.strokeStyle=`hsla(${b.h},100%,${b.l>1.6?85:67}%,${Math.min(1,b.l)})`;X.beginPath();
+for(const s of b.p){s.vx*=drag;s.vy=s.vy*drag+80*d;s.x+=s.vx*d;s.y+=s.vy*d;X.moveTo(s.x,s.y);X.lineTo(s.x-s.vx*.07,s.y-s.vy*.07)}X.stroke();return true});
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);route();tick();sync();label();
+</script>
+</body>
+</html>
